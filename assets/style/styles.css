@@ -1,0 +1,69 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f4f4;
+  text-align: center;
+}
+
+h1,
+h2 {
+  margin-top: 20px;
+}
+
+#tombola {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 8px;
+  max-width: 500px;
+  margin: 30px auto;
+}
+
+.number {
+  background: white;
+  border: 2px solid #333;
+  padding: 10px;
+  font-weight: bold;
+  border-radius: 6px;
+}
+
+.extracted {
+  background: #ff4d4d;
+  color: white;
+}
+
+button {
+  padding: 12px 20px;
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 6px;
+  border: none;
+  background: #333;
+  color: white;
+  margin: 5px;
+}
+
+#last {
+  margin-top: 20px;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+/* tabs */
+.tabs {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+}
+
+.tab {
+  background: #ddd;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.grid-tab {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+}

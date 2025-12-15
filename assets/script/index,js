@@ -1,0 +1,84 @@
+const tombola = document.getElementById("tombola");
+const last = document.getElementById("last");
+const tabsContainer = document.getElementById("tabs");
+
+const NUM_tabs = 3;
+const NUM_for_tab = 24;
+
+let numbers = [];
+let estratti = [];
+
+init();
+
+function init() {
+  creaTombola();
+  creatabs();
+}
+
+function creaTombola() {
+  tombola.innerHTML = "";
+  numbers = [];
+  estratti = [];
+
+  for (let i = 1; i <= 90; i++) {
+    numbers.push(i);
+    const div = document.createElement("div");
+    div.classList.add("number");
+    div.id = "n" + i;
+    div.textContent = i;
+    tombola.appendChild(div);
+  }
+}
+
+function creatabs() {
+  tabsContainer.innerHTML = "";
+
+  for (let s = 0; s < NUM_tabs; s++) {
+    const tab = document.createElement("div");
+    tab.classList.add("tab");
+
+    const title = document.createElement("h3");
+    title.textContent = "tab " + (s + 1);
+    tab.appendChild(title);
+
+    const grid = document.createElement("div");
+    grid.classList.add("grid-tab");
+
+    let pool = Array.from({ length: 90 }, (_, i) => i + 1);
+    pool.sort(() => Math.random() - 0.5);
+    let selezionati = pool.slice(0, NUM_for_tab);
+
+    selezionati.forEach((num) => {
+      const cella = document.createElement("div");
+      cella.classList.add("number");
+      cella.textContent = num;
+      cella.dataset.number = num;
+      grid.appendChild(cella);
+    });
+
+    tab.appendChild(grid);
+    tabsContainer.appendChild(tab);
+  }
+}
+
+function extractnumber() {
+  if (numbers.length === 0) {
+    last.textContent = "Tutti i numbers sono stati estratti!";
+    return;
+  }
+
+  const index = Math.floor(Math.random() * numbers.length);
+  const number = numbers.splice(index, 1)[0];
+  estratti.push(number);
+
+  document.getElementById("n" + number).classList.add("extracted");
+
+  document.querySelectorAll(`[data-number='${number}']`).forEach((el) => el.classList.add("extracted"));
+
+  last.textContent = "last number: " + number;
+}
+
+function resetGame() {
+  last.textContent = "last number: -";
+  init();
+}
